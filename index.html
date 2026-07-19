@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission à Paris: ตะลุยด่านภาษาฝรั่งเศส ม.4 (DELF A1)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+        }
+        .french-gradient {
+            background: linear-gradient(135deg, #00209F 0%, #FFFFFF 50%, #ED2939 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        /* Custom Keyframe Animations for Gamified Feel */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .page-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Hide scrollbar utility */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-full flex flex-col text-slate-800 antialiased">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo with French Flag Accent -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="flex h-8 w-12 rounded overflow-hidden shadow-inner border border-slate-200">
+                        <div class="w-1/3 bg-[#00209F]"></div>
+                        <div class="w-1/3 bg-white"></div>
+                        <div class="w-1/3 bg-[#ED2939]"></div>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-blue-700 to-red-600 bg-clip-text text-transparent">Mission à Paris!</span>
+                        <p class="text-[10px] text-slate-400 font-medium leading-tight">GBL French DELF A1 - ม.4</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links for Desktop -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-house mr-1"></i> หน้าแรก
+                    </button>
+                    <button onclick="navigateTo('media')" id="nav-media" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-book-open mr-1"></i> สื่อการสอน
+                    </button>
+                    <button onclick="navigateTo('quiz')" id="nav-quiz" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-file-signature mr-1"></i> ข้อสอบออนไลน์
+                    </button>
+                    <button onclick="navigateTo('game')" id="nav-game" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-gamepad mr-1"></i> เกมส์ภาษา
+                    </button>
+                    <button onclick="navigateTo('assessment')" id="nav-assessment" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-award mr-1"></i> ประเมินตนเอง
+                    </button>
+                    <button onclick="navigateTo('forum')" id="nav-forum" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-100 hover:text-blue-600 text-slate-600">
+                        <i class="fa-solid fa-comments mr-1"></i> กระดานแลกเปลี่ยน
+                    </button>
+                </nav>
+
+                <!-- Audio feedback toggle & User Score Badge -->
+                <div class="flex items-center space-x-3">
+                    <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition" title="เปิด/ปิดเสียงเอฟเฟกต์">
+                        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                    </button>
+                    <div class="bg-gradient-to-r from-blue-600 to-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm flex items-center space-x-1.5">
+                        <i class="fa-solid fa-star text-yellow-300 animate-pulse"></i>
+                        <span>คะแนนสะสม: <span id="global-score">0</span></span>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-house w-6 text-slate-400"></i> หน้าแรก
+            </button>
+            <button onclick="navigateTo('media'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-book-open w-6 text-slate-400"></i> สื่อการสอน
+            </button>
+            <button onclick="navigateTo('quiz'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-file-signature w-6 text-slate-400"></i> ข้อสอบออนไลน์
+            </button>
+            <button onclick="navigateTo('game'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-gamepad w-6 text-slate-400"></i> เกมส์ภาษา
+            </button>
+            <button onclick="navigateTo('assessment'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-award w-6 text-slate-400"></i> ประเมินตนเอง
+            </button>
+            <button onclick="navigateTo('forum'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 flex items-center text-slate-700">
+                <i class="fa-solid fa-comments w-6 text-slate-400"></i> กระดานแลกเปลี่ยน
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN BODY SECTION -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- PAGE 1: HOME -->
+        <section id="page-home" class="page-transition space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl french-gradient p-8 md:p-12 text-white shadow-xl">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">Grade 10 French Adventure</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">ไขปริศนาแดนปารีส ด้วยพลังภาษาฝรั่งเศส!</h1>
+                    <p class="text-base md:text-lg text-slate-100 font-light leading-relaxed">
+                        ยินดีต้อนรับสู่นวัตกรรมเว็บไซต์การเรียนรู้แบบ Game-Based Learning ที่จะเปลี่ยนแกรมม่าภาษาฝรั่งเศส (DELF A1) ให้เป็นกุญแจสำคัญในการคลี่คลายปริศนาไปกับเรา!
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="navigateTo('media')" class="bg-white text-blue-900 font-bold px-6 py-3 rounded-xl shadow-md hover:bg-slate-100 hover:scale-105 transition-all flex items-center space-x-2">
+                            <i class="fa-solid fa-play text-red-500"></i>
+                            <span>เริ่มภารกิจการเรียนรู้</span>
+                        </button>
+                        <a href="#trigger-event" class="border border-white/40 bg-white/10 hover:bg-white/20 text-white font-medium px-5 py-3 rounded-xl transition backdrop-blur-sm flex items-center space-x-1.5">
+                            <span>อ่านเนื้อเรื่องจุดประกาย</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trigger Event & Mission Grid -->
+            <div id="trigger-event" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Trigger Event (Story Card) -->
+                <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center space-x-3 text-red-500 mb-4">
+                            <div class="p-2 bg-red-50 rounded-lg"><i class="fa-solid fa-circle-exclamation text-xl"></i></div>
+                            <h2 class="text-xl font-bold">ปัญหาจุดประกาย: ปริศนา "สุนัขหลวงฝรั่งเศส" ที่สูญหาย!</h2>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-700 mb-2">🚨 ด่วนที่สุด! ข้อความขู่จากจอมโจรเงา "L'Ombre"</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm md:text-base space-y-2">
+                            คุณตื่นขึ้นมาในห้องพักใจกลางกรุงปารีส ทันใดนั้นมีจดหมายลึกลับสอดเข้ามาใต้ประตู! <br><br>
+                            <span class="italic bg-yellow-50 border-l-4 border-yellow-500 p-3 block text-slate-700 my-2 rounded-r-lg">
+                                "ถึงยอดสายลับวัยเยาว์ชาวไทย... ฉันได้อุ้มสุนัขพุดเดิ้ลทรงเลี้ยงแห่งสถานทูตไทยประจำปารีสไปซ่อนไว้ในสถานที่ลึกลับ! หากอยากได้สุนัขแสนน่ารักคืน เจ้าจงเดินทางไขพิกัดปริศนาไปตามสถานที่สำคัญในปารีส โดยจะต้องแก้ปริศนาอักขระ ไวยากรณ์ และคำทักทายภาษาฝรั่งเศสพื้นฐานให้ผ่านใน 24 ชั่วโมง! ไม่เช่นนั้น เจ้าพุดเดิ้ลจะกลายเป็นชาวปารีสถาวร!"
+                            </span>
+                        </p>
+                    </div>
+                    <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100 text-sm">
+                        <p class="text-blue-900 font-medium">💬 <strong class="text-blue-700">นักเรียน ม.4 ทุกคนคือความหวัง!</strong> มาร่วมเป็นสายลับไขรหัส และนำเจ้าตูบกลับคืนมาอย่างปลอดภัยกันเถอะ!</p>
+                    </div>
+                </div>
+
+                <!-- Student's Mission (DELF A1) -->
+                <div class="lg:col-span-5 bg-[#00209f]/5 border border-blue-100 p-6 md:p-8 rounded-2xl shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 text-blue-800 mb-4">
+                            <div class="p-2 bg-blue-100 rounded-lg"><i class="fa-solid fa-bullseye text-xl"></i></div>
+                            <h2 class="text-xl font-bold">ภารกิจของคุณสายลับ (Student's Mission)</h2>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            เพื่อเอาชนะจอมโจร L'Ombre ผู้เรียนจะต้องบรรลุเป้าหมายการเรียนรู้ในระดับภาษาฝรั่งเศสเบื้องต้น (DELF A1) ดังต่อไปนี้:
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start text-sm text-slate-700">
+                                <i class="fa-regular fa-square-check text-green-500 mt-1 mr-2 flex-shrink-0"></i>
+                                <span><strong>Les Salutations:</strong> สามารถระบุและพูดทักทาย ถามไถ่สารทุกข์สุกดิบภาษาฝรั่งเศสในระดับเป็นทางการและไม่เป็นทางการได้ถูกต้อง</span>
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <i class="fa-regular fa-square-check text-green-500 mt-1 mr-2 flex-shrink-0"></i>
+                                <span><strong>Les Pronoms Sujets:</strong> แยกแยะและเลือกใช้สรรพนามประธาน (Je, Tu, Il, Elle, Nous, Vous, Ils, Elles) ได้ไร้ที่ติ</span>
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <i class="fa-regular fa-square-check text-green-500 mt-1 mr-2 flex-shrink-0"></i>
+                                <span><strong>Verbes Être & Avoir:</strong> ผันกริยาพื้นฐาน "เป็น/อยู่/คือ" และ "มี" ในรูปปัจจุบันกาล (Présent de l'indicatif) เพื่อแก้ไขสมการโค้ดลับของคนร้ายได้แม่นยำ</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 mt-4">
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span>มาตรฐานการเรียนรู้: DELF A1</span>
+                            <span class="font-bold text-slate-700">ระดับความสำคัญ: สูงสุด ⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GBL 5-Step Roadmap -->
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">5 ขั้นตอนพิชิตชัย (Game-Based Learning Path)</h2>
+                    <p class="text-slate-500 text-sm mt-1">นี่คือแผนที่นำทางสำหรับสายลับฝึกหัดเพื่อคว้าชัยชนะในวันนี้!</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-150 relative text-center flex flex-col items-center space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-blue-200">1</div>
+                        <h4 class="font-bold text-slate-700 text-sm">รับฟังคำท้า</h4>
+                        <p class="text-xs text-slate-500">อ่านเรื่องราววิกฤต ปลุกไฟพลังการเรียนรู้เพื่อแก้ปัญหาจริง</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-150 relative text-center flex flex-col items-center space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-blue-200">2</div>
+                        <h4 class="font-bold text-slate-700 text-sm">อัปเกรดอาวุธความรู้</h4>
+                        <p class="text-xs text-slate-500">เข้าศึกษาบทเรียน โครงสร้างไวยากรณ์และคำศัพท์ภาษาฝรั่งเศส</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-150 relative text-center flex flex-col items-center space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-blue-200">3</div>
+                        <h4 class="font-bold text-slate-700 text-sm">ทดสอบฝีมือ</h4>
+                        <p class="text-xs text-slate-500">ฝึกสมองทำแบบทดสอบ เก็บแต้มทักษะพื้นฐานเบื้องต้นก่อนลงสนาม</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-150 relative text-center flex flex-col items-center space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-blue-200">4</div>
+                        <h4 class="font-bold text-slate-700 text-sm">ตะลุยสมรภูมิเกมส์</h4>
+                        <p class="text-xs text-slate-500">เล่นเกมส์สะกดจับคู่คำศัพท์ท้าทายความเร็วและถูกต้อง</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-150 relative text-center flex flex-col items-center space-y-3">
+                        <div class="w-10 h-10 rounded-full bg-[#ED2939] text-white flex items-center justify-center font-bold text-lg shadow-md shadow-red-200 animate-bounce">5</div>
+                        <h4 class="font-bold text-slate-700 text-sm">ประเมินผล & ขยายผล</h4>
+                        <p class="text-xs text-slate-500">ส่งบันทึกการประเมินเพื่อรับตราเกียรติยศ และถกทฤษฎีในบอร์ดความรู้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: EDUCATIONAL MEDIA -->
+        <section id="page-media" class="page-transition hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-book-open text-blue-600 mr-2"></i>สื่อการสอนสายลับ: คลังข้อมูลลับ DELF A1</h2>
+                    <p class="text-slate-500 text-sm">คลิกที่แต่ละหมวดหมู่ด้านล่างเพื่อปลดล็อกไอเทมความรู้ อาวุธหลักในการสยบจอมโจร!</p>
+                </div>
+                <!-- Content Tab Selectors -->
+                <div class="flex space-x-2 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchMediaTab('greet')" id="btn-tab-greet" class="media-tab-btn px-4 py-2 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition">คำทักทาย (Salutations)</button>
+                    <button onclick="switchMediaTab('pronoun')" id="btn-tab-pronoun" class="media-tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition">คำสรรพนาม (Pronoms)</button>
+                    <button onclick="switchMediaTab('verbs')" id="btn-tab-verbs" class="media-tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-800 transition">กริยาหลัก Être & Avoir</button>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER 1: GREETINGS -->
+            <div id="media-tab-greet-content" class="media-content-panel space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Cards of Greeting (Formal vs Informal) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center"><span class="w-3.5 h-3.5 rounded-full bg-blue-600 mr-2 inline-block"></span>แบบเป็นทางการ (Formel)</h3>
+                        <p class="text-xs text-slate-500 mb-4">ใช้ทักทายผู้ใหญ่ ครูบาอาจารย์ หรือบุคคลที่ไม่คุ้นเคยอย่างมีมารยาท</p>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-blue-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Bonjour')">
+                                <div>
+                                    <h4 class="font-bold text-blue-700 text-sm">Bonjour <span class="text-xs text-slate-400 font-light">[บง-ชูร์]</span></h4>
+                                    <p class="text-xs text-slate-600">สวัสดีตอนเช้า-บ่าย (ใช้ได้ทั่วไปอย่างสุภาพ)</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-blue-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-blue-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Comment allez-vous?')">
+                                <div>
+                                    <h4 class="font-bold text-blue-700 text-sm">Comment allez-vous? <span class="text-xs text-slate-400 font-light">[กอม-มัง-ตา-เล-วู]</span></h4>
+                                    <p class="text-xs text-slate-600">คุณสบายดีไหม? (สุภาพมาก)</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-blue-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-blue-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Enchanté')">
+                                <div>
+                                    <h4 class="font-bold text-blue-700 text-sm">Enchanté(e) <span class="text-xs text-slate-400 font-light">[ออง-ชอง-เต]</span></h4>
+                                    <p class="text-xs text-slate-600">ยินดีที่ได้รู้จัก (เติม e ด้านหลังหากผู้พูดเป็นผู้หญิง)</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-blue-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center"><span class="w-3.5 h-3.5 rounded-full bg-[#ED2939] mr-2 inline-block"></span>แบบเป็นกันเอง (Informel)</h3>
+                        <p class="text-xs text-slate-500 mb-4">ใช้ทักทายเพื่อนสนิท คนรัก หรือผู้ที่มีอายุน้อยกว่า</p>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-red-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Salut')">
+                                <div>
+                                    <h4 class="font-bold text-red-600 text-sm">Salut <span class="text-xs text-slate-400 font-light">[ซา-ลู]</span></h4>
+                                    <p class="text-xs text-slate-600">หวัดดี / บ๊ายบาย (ใช้ได้ทั้งทักทายและบอกลาในหมู่เพื่อน)</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-red-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-red-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Salut, ça va?')">
+                                <div>
+                                    <h4 class="font-bold text-red-600 text-sm">Ça va? <span class="text-xs text-slate-400 font-light">[ซา-วา]</span></h4>
+                                    <p class="text-xs text-slate-600">สบายดีไหม? / เป็นอย่างไรบ้าง?</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-red-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl hover:bg-red-50/50 transition cursor-pointer flex items-center justify-between" onclick="speakText('Tchao')">
+                                <div>
+                                    <h4 class="font-bold text-red-600 text-sm">Tchao / À plus <span class="text-xs text-slate-400 font-light">[เชา / อา-ปลูว์]</span></h4>
+                                    <p class="text-xs text-slate-600">ไปละนะ / แล้วเจอกัน</p>
+                                </div>
+                                <span class="p-2 bg-white rounded-full shadow-sm text-red-600 text-xs"><i class="fa-solid fa-volume-high"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER 2: SUBJECT PRONOUNS -->
+            <div id="media-tab-pronoun-content" class="media-content-panel hidden space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-lg mb-2">Les Pronoms Sujets (สรรพนามประธานในประโยค)</h3>
+                    <p class="text-xs text-slate-500 mb-6">นี่คือรากฐานในการแต่งประโยคทุกชนิดในภาษาฝรั่งเศส แบ่งออกเป็นเอกพจน์และพหูพจน์</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Singular -->
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-blue-700 text-sm border-b pb-2">เอกพจน์ (Singulier)</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Je')">
+                                    <span class="block text-2xl font-bold text-slate-800">Je <span class="text-xs font-normal text-slate-400">[เฌอ]</span></span>
+                                    <span class="text-xs text-slate-500">ฉัน (บุรุษที่ 1)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Tu')">
+                                    <span class="block text-2xl font-bold text-slate-800">Tu <span class="text-xs font-normal text-slate-400">[ตู]</span></span>
+                                    <span class="text-xs text-slate-500">เธอ (สนิทสนม)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Il')">
+                                    <span class="block text-2xl font-bold text-slate-800">Il <span class="text-xs font-normal text-slate-400">[อิล]</span></span>
+                                    <span class="text-xs text-slate-500">เขาผู้ชาย (ชายเดี่ยว)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Elle')">
+                                    <span class="block text-2xl font-bold text-slate-800">Elle <span class="text-xs font-normal text-slate-400">[แอล]</span></span>
+                                    <span class="text-xs text-slate-500">เธอผู้หญิง (หญิงเดี่ยว)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Plural -->
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-[#ED2939] text-sm border-b pb-2">พหูพจน์ (Pluriel)</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Nous')">
+                                    <span class="block text-2xl font-bold text-slate-800">Nous <span class="text-xs font-normal text-slate-400">[นู]</span></span>
+                                    <span class="text-xs text-slate-500">พวกเรา (ประธานพหูพจน์)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Vous')">
+                                    <span class="block text-2xl font-bold text-slate-800">Vous <span class="text-xs font-normal text-slate-400">[วู]</span></span>
+                                    <span class="text-xs text-slate-500">พวกคุณ / ท่าน (สุภาพมาก)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Ils')">
+                                    <span class="block text-2xl font-bold text-slate-800">Ils <span class="text-xs font-normal text-slate-400">[อิล]</span></span>
+                                    <span class="text-xs text-slate-500">พวกเขาทั้งหลาย (ชายล้วน/ผสม)</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl text-center hover:shadow-sm cursor-pointer transition" onclick="speakText('Elles')">
+                                    <span class="block text-2xl font-bold text-slate-800">Elles <span class="text-xs font-normal text-slate-400">[แอล]</span></span>
+                                    <span class="text-xs text-slate-500">พวกเธอทั้งหลาย (หญิงล้วน)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTAINER 3: KEY VERBS (Être & Avoir) -->
+            <div id="media-tab-verbs-content" class="media-content-panel hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Être Conjugation -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-xl text-blue-700">Verbe: ÊTRE <span class="text-sm font-normal text-slate-500">(เป็น / อยู่ / คือ)</span></h3>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">Auxiliaire 1</span>
+                        </div>
+                        
+                        <div class="divide-y divide-slate-100">
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Je suis')">
+                                <span class="font-bold text-slate-700">Je <span class="text-blue-600 font-extrabold text-lg">suis</span> <span class="text-xs font-normal text-slate-400">[เฌอ ซุย]</span></span>
+                                <span class="text-sm text-slate-500">ฉันเป็น/อยู่/คือ</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Tu es')">
+                                <span class="font-bold text-slate-700">Tu <span class="text-blue-600 font-extrabold text-lg">es</span> <span class="text-xs font-normal text-slate-400">[ตู เอ]</span></span>
+                                <span class="text-sm text-slate-500">เธอเป็น/อยู่/คือ</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Il est')">
+                                <span class="font-bold text-slate-700">Il / Elle / On <span class="text-blue-600 font-extrabold text-lg">est</span> <span class="text-xs font-normal text-slate-400">[อิล เล / แอล เล]</span></span>
+                                <span class="text-sm text-slate-500">เขา/เธอ/พวกเรา เป็น/อยู่/คือ</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Nous sommes')">
+                                <span class="font-bold text-slate-700">Nous <span class="text-blue-600 font-extrabold text-lg">sommes</span> <span class="text-xs font-normal text-slate-400">[นู ซอม]</span></span>
+                                <span class="text-sm text-slate-500">พวกเราเป็น/อยู่/คือ</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Vous êtes')">
+                                <span class="font-bold text-slate-700">Vous <span class="text-blue-600 font-extrabold text-lg">êtes</span> <span class="text-xs font-normal text-slate-400">[วู แซต]</span></span>
+                                <span class="text-sm text-slate-500">พวกคุณเป็น/อยู่/คือ</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Ils sont')">
+                                <span class="font-bold text-slate-700">Ils / Elles <span class="text-blue-600 font-extrabold text-lg">sont</span> <span class="text-xs font-normal text-slate-400">[อิล ซง / แอล ซง]</span></span>
+                                <span class="text-sm text-slate-500">พวกเขาเป็น/อยู่/คือ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avoir Conjugation -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-xl text-[#ED2939]">Verbe: AVOIR <span class="text-sm font-normal text-slate-500">(มี)</span></h3>
+                            </div>
+                            <span class="px-3 py-1 bg-red-50 text-red-700 text-xs font-semibold rounded-full">Auxiliaire 2</span>
+                        </div>
+                        
+                        <div class="divide-y divide-slate-100">
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Jai')">
+                                <span class="font-bold text-slate-700">J'<span class="text-[#ED2939] font-extrabold text-lg">ai</span> <span class="text-xs font-normal text-slate-400">[เฌ]</span></span>
+                                <span class="text-sm text-slate-500">ฉันมี (ลดรูป Je + ai)</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Tu as')">
+                                <span class="font-bold text-slate-700">Tu <span class="text-[#ED2939] font-extrabold text-lg">as</span> <span class="text-xs font-normal text-slate-400">[ตู อา]</span></span>
+                                <span class="text-sm text-slate-500">เธอมี</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Il a')">
+                                <span class="font-bold text-slate-700">Il / Elle / On <span class="text-[#ED2939] font-extrabold text-lg">a</span> <span class="text-xs font-normal text-slate-400">[อิล ลา / แอล ลา]</span></span>
+                                <span class="text-sm text-slate-500">เขา/เธอ/พวกเรา มี</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Nous avons')">
+                                <span class="font-bold text-slate-700">Nous <span class="text-[#ED2939] font-extrabold text-lg">avons</span> <span class="text-xs font-normal text-slate-400">[นู ซา-วอง]</span></span>
+                                <span class="text-sm text-slate-500">พวกเรามี</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Vous avez')">
+                                <span class="font-bold text-slate-700">Vous <span class="text-[#ED2939] font-extrabold text-lg">avez</span> <span class="text-xs font-normal text-slate-400">[วู ซา-เว]</span></span>
+                                <span class="text-sm text-slate-500">พวกคุณมี</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center hover:bg-slate-50 px-2 rounded-lg transition cursor-pointer" onclick="speakText('Ils ont')">
+                                <span class="font-bold text-slate-700">Ils / Elles <span class="text-[#ED2939] font-extrabold text-lg">ont</span> <span class="text-xs font-normal text-slate-400">[อิล ซง / แอล ซง]</span></span>
+                                <span class="text-sm text-slate-500">พวกเขามี</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: ONLINE QUIZ -->
+        <section id="page-quiz" class="page-transition hidden space-y-8">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+                <!-- Title & Quiz Progress -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-file-signature text-blue-600 mr-2"></i>ด่านคัดเลือกสายลับ: ข้อสอบไวยากรณ์ (DELF A1)</h2>
+                        <p class="text-slate-500 text-sm mt-1">จงแก้โจทย์เหล่านี้เพื่อรวบรวมกุญแจสำคัญสำหรับเข้าเล่นมินิเกมและรับตราสายลับ!</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-semibold text-slate-400 block uppercase tracking-wider">ข้อที่</span>
+                        <span class="text-2xl font-extrabold text-blue-700" id="quiz-question-index">1</span>
+                        <span class="text-slate-400">/ 5</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Main Panel -->
+                <div id="quiz-game-panel" class="space-y-6">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-blue-600 to-red-600 h-full transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="bg-blue-50/50 border border-blue-100 p-6 rounded-2xl">
+                        <span class="text-xs text-blue-800 font-bold uppercase tracking-wider bg-blue-100 px-2.5 py-1 rounded-full mb-2 inline-block">โจทย์ประจำด่าน</span>
+                        <h3 class="text-lg md:text-xl font-bold text-slate-800" id="quiz-question-text">คำถามจะปรากฏที่นี่...</h3>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-options-container">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Feedback Message box -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl font-bold text-center transition-all duration-200">
+                        <!-- Message will appear here -->
+                    </div>
+                </div>
+
+                <!-- Quiz Results Panel (Hidden initially) -->
+                <div id="quiz-result-panel" class="hidden text-center py-10 space-y-6">
+                    <div class="inline-block p-4 rounded-full bg-blue-50 text-blue-600 text-5xl mb-2">
+                        <i class="fa-solid fa-trophy text-yellow-500 animate-bounce"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-800">จบการทดสอบด่านข้อสอบออนไลน์!</h3>
+                        <p class="text-slate-500 mt-2">คะแนนของคุณสายลับฝึกหัด:</p>
+                        <p class="text-5xl font-black text-red-500 mt-2" id="quiz-final-score">0 / 5</p>
+                    </div>
+                    <div class="max-w-md mx-auto bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-xs text-slate-600 leading-relaxed" id="quiz-evaluation-desc">
+                            คะแนนของคุณน่าประทับใจ! คุณมีความรู้แน่นพอที่จะปลดล็อกเกมศัพท์แล้วล่ะ
+                        </p>
+                    </div>
+                    <div class="flex justify-center space-x-3">
+                        <button onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-6 py-3 rounded-xl transition text-sm">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> ทำข้อสอบอีกครั้ง
+                        </button>
+                        <button onclick="navigateTo('game')" class="bg-gradient-to-r from-blue-700 to-red-600 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:opacity-90 transition text-sm">
+                            <i class="fa-solid fa-gamepad mr-1.5"></i> ไปหน้าลุยเกมส์กันเลย!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: GAMES -->
+        <section id="page-game" class="page-transition hidden space-y-8">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-gamepad text-[#ED2939] mr-2"></i>สมรภูมิคำศัพท์: เกมจับคู่ล้มล้างจอมโจร!</h2>
+                        <p class="text-slate-500 text-sm">จงจับคู่การ์ด "ภาษาฝรั่งเศส" กับ "ภาษาไทย" ให้ตรงกันและรวดเร็วที่สุดเพื่อปลดโค้ดลับของ L'Ombre!</p>
+                    </div>
+                    <div class="flex space-x-3 text-sm">
+                        <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-slate-700 font-bold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-hourglass-half text-blue-600"></i>
+                            <span>เวลา: <span id="game-timer">0.00</span> วิ</span>
+                        </div>
+                        <div class="bg-slate-100 px-3.5 py-2 rounded-xl text-slate-700 font-bold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-heart text-red-500"></i>
+                            <span>จำนวนการคลิก: <span id="game-flips">0</span> ครั้ง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Game Grid Container -->
+                <div class="space-y-6">
+                    <!-- Setup Screen -->
+                    <div id="game-start-screen" class="text-center py-12 space-y-5">
+                        <div class="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto text-4xl shadow-md">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <div class="max-w-md mx-auto space-y-2">
+                            <h3 class="text-xl font-bold text-slate-800">พร้อมท้าทายสมองด้านภาษาหรือยัง?</h3>
+                            <p class="text-slate-500 text-xs">ในการเริ่มสุ่มการ์ดจับคู่แบบแรนด้อม แนะนำให้ศึกษาคำศัพท์จากเมนู "สื่อการสอน" ก่อนเพื่อความแม่นยำ!</p>
+                        </div>
+                        <button onclick="startGame()" class="bg-gradient-to-r from-blue-700 to-red-600 text-white font-extrabold px-8 py-3.5 rounded-2xl shadow-lg hover:scale-105 transition-all text-sm">
+                            <i class="fa-solid fa-play mr-2"></i>เริ่มปลดชนวนระเบิดคำศัพท์!
+                        </button>
+                    </div>
+
+                    <!-- Active Play Board -->
+                    <div id="game-play-board" class="hidden">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="game-cards-container">
+                            <!-- Cards will inject here -->
+                        </div>
+                    </div>
+
+                    <!-- Game Finish Screen -->
+                    <div id="game-finish-screen" class="hidden text-center py-12 space-y-6">
+                        <div class="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto text-4xl shadow-md">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-800">ภารกิจสำเร็จลุล่วง! 🎉</h3>
+                            <p class="text-slate-500 mt-2">คุณสามารถกู้คืนรหัสกุญแจสำคัญเพื่อจับตัวผู้ร้ายจอมโจรได้สำเร็จ!</p>
+                            <div class="flex justify-center gap-4 mt-4">
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs text-slate-400 block">เวลาที่ใช้</span>
+                                    <span class="text-lg font-black text-blue-700" id="game-final-time">0.00</span> วินาที
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <span class="text-xs text-slate-400 block">พลังโบนัสสะสม</span>
+                                    <span class="text-lg font-black text-green-600" id="game-reward-points">+100</span> แต้ม
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <button onclick="startGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> เล่นใหม่อีกครั้ง
+                            </button>
+                            <button onclick="navigateTo('assessment')" class="bg-gradient-to-r from-blue-700 to-red-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-md hover:opacity-90 text-sm transition">
+                                <i class="fa-solid fa-award mr-1.5"></i> ไปหน้าประเมินตนเอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: SELF-ASSESSMENT -->
+        <section id="page-assessment" class="page-transition hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Evaluation and Rubrics (Left/Main Side) -->
+                <div class="lg:col-span-8 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-award text-yellow-500 mr-2"></i>การประเมินตนเองและรูบริกประเมินสายลับ</h2>
+                        <p class="text-slate-500 text-sm mt-1">สำรวจความพร้อมของตัวเราเองหลังจากผ่านภารกิจ และตรวจสอบตารางคะแนนมาตรฐานตามรูบริก</p>
+                    </div>
+
+                    <!-- Standard Rubric Table -->
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="p-3.5 text-xs font-bold uppercase text-slate-500">ประเด็นการประเมิน</th>
+                                    <th class="p-3.5 text-xs font-bold uppercase text-slate-500">ดีมาก (3 คะแนน)</th>
+                                    <th class="p-3.5 text-xs font-bold uppercase text-slate-500">พอใช้ (2 คะแนน)</th>
+                                    <th class="p-3.5 text-xs font-bold uppercase text-slate-500">ปรับปรุง (1 คะแนน)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-xs text-slate-600">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-slate-700 bg-slate-50/50">1. การระบุคำทักทาย (Les Salutations)</td>
+                                    <td class="p-3.5">บอกความต่างของการทักทายแบบทางการ/ไม่เป็นทางการได้สมบูรณ์</td>
+                                    <td class="p-3.5">บอกได้ถูกต้องเป็นส่วนใหญ่ แต่อาจสับสนบริบทเล็กน้อย</td>
+                                    <td class="p-3.5">ไม่สามารถระบุความแตกต่างในการใช้งานจริงได้เลย</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-slate-700 bg-slate-50/50">2. คำสรรพนามประธาน (Pronoms)</td>
+                                    <td class="p-3.5">จำแนกสรรพนามเดี่ยวและพหูพจน์ได้ถูกต้องครบถ้วนแม่นยำ</td>
+                                    <td class="p-3.5">จำแนกส่วนใหญ่ถูกต้อง สับสนระหว่าง Ils/Elles บางกรณี</td>
+                                    <td class="p-3.5">สับสนและระบุประธานผิดแทบทั้งหมดในประโยค</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-slate-700 bg-slate-50/50">3. การผันกริยา (Être/Avoir)</td>
+                                    <td class="p-3.5">ผันกริยาทั้งสองในรูปปัจจุบันได้ครบทุกประธานถูกต้องร้อยละ 100</td>
+                                    <td class="p-3.5">ผันกริยาได้ถูกต้องร้อยละ 60-80 มีผิดพลาดปานกลาง</td>
+                                    <td class="p-3.5">ไม่สามารถผันกริยา Être และ Avoir ในรูปแบบปัจจุบันกาลได้เลย</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Interactive Self Check List -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-slate-800 text-sm">✓ ตรวจสอบลิสต์ความสำเร็จส่วนตัว:</h3>
+                        <div class="space-y-2.5">
+                            <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl border border-slate-150 cursor-pointer hover:bg-slate-100 transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" id="chk-salutations">
+                                <span class="text-xs text-slate-700">ฉันจำแนกคำทักทายที่เป็นทางการและไม่เป็นทางการได้คล่องแคล่ว</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl border border-slate-150 cursor-pointer hover:bg-slate-100 transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" id="chk-pronouns">
+                                <span class="text-xs text-slate-700">ฉันเข้าใจสรรพนามประธานทั้ง 8 ตัวในภาษาฝรั่งเศส (DELF A1)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl border border-slate-150 cursor-pointer hover:bg-slate-100 transition">
+                                <input type="checkbox" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" id="chk-verbs">
+                                <span class="text-xs text-slate-700">ฉันผันรูปกริยา Être (เป็น/อยู่/คือ) และ Avoir (มี) ได้อย่างชำนาญ</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Badge and Certificate Generator (Right Column) -->
+                <div class="lg:col-span-4 bg-[#00209f]/5 border border-blue-100 p-6 md:p-8 rounded-2xl shadow-sm text-center flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-blue-800 bg-blue-100 px-3 py-1 rounded-full">สายลับดิจิทัล</span>
+                        <h3 class="font-extrabold text-slate-800 text-lg mt-3">ระบบจัดสรรตราเกียรติยศ</h3>
+                        <p class="text-xs text-slate-500 mt-1">เมื่อปฏิบัติตามกิจกรรมครบถ้วน กรอกชื่อของคุณด้านล่างเพื่อรับตราเกียรติยศสายลับฝรั่งเศสอย่างภาคภูมิใจ!</p>
+                    </div>
+
+                    <!-- Badge Visualizer (Drawn using SVG dynamically inside CSS) -->
+                    <div class="py-4 flex justify-center">
+                        <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-lg relative border-4 border-double border-yellow-400 animate-float">
+                            <!-- SVG Star Badge -->
+                            <svg class="w-24 h-24 text-yellow-500" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-[8px] font-bold text-blue-900 mt-3 uppercase tracking-tight">MISSION</span>
+                                <span class="text-[10px] font-black text-red-600 uppercase">PARIS</span>
+                                <span class="text-[8px] font-bold text-slate-500 mt-0.5" id="badge-user-name">NAME</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input form -->
+                    <div class="space-y-3">
+                        <input type="text" id="input-badge-name" placeholder="ระบุชื่อของคุณ (ภาษาอังกฤษ/ไทย)" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs text-center focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <button onclick="generateBadge()" class="w-full bg-gradient-to-r from-blue-700 to-red-600 text-white font-extrabold px-4 py-2.5 rounded-xl shadow-md text-xs transition hover:opacity-90">
+                            <i class="fa-solid fa-id-card-clip mr-1.5"></i> ออกใบตราเกียรติยศ
+                        </button>
+                    </div>
+
+                    <!-- Badge Modal Alert placeholder (Custom popup instead of alerts) -->
+                    <div id="badge-success-modal" class="hidden p-3 bg-green-50 text-green-700 text-xs rounded-xl font-medium border border-green-200">
+                        ตราสัญลักษณ์เกียรติยศถูกเปิดใช้งานสำเร็จ! 🌟
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: DISCUSSION FORUM -->
+        <section id="page-forum" class="page-transition hidden space-y-8">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <!-- Forum Header -->
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-comments text-blue-600 mr-2"></i>กระดานส่งบันทึกสายลับ และแลกเปลี่ยนความรู้</h2>
+                    <p class="text-slate-500 text-sm mt-1">แบ่งปันประสบการณ์การสืบพิกัด เผยทริคการจำแกรมม่าฝรั่งเศส หรือแสดงทัศนคติที่ดีต่อการใช้เกมเป็นสื่อในการเรียนรู้</p>
+                </div>
+
+                <!-- Input section -->
+                <div class="bg-slate-50 p-4 md:p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <h3 class="font-bold text-sm text-slate-700">✍️ บันทึกสารคดีการเรียนรู้ใหม่:</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="forum-author" placeholder="ชื่อเล่นหรือรหัสประจำตัวสายลับ" class="p-3 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <!-- Custom Select Dropdown -->
+                        <select id="forum-avatar" class="p-3 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="🕵️">🕵️ สายลับยอดฝีมือ (Agent)</option>
+                            <option value="👑">👑 จอมวางแผน (Tactician)</option>
+                            <option value="🎓">🎓 ผู้รอบรู้ (Scholar)</option>
+                            <option value="🧪">🧪 นักวิเคราะห์ (Analyst)</option>
+                        </select>
+                    </div>
+                    <textarea id="forum-content" rows="3" placeholder="เขียนแสดงความรู้สึก หรือสรุปทักษะการผันกริยาที่คุณคิดว่าเจ๋งที่สุดในการพิชิตปริศนาวันนี้..." class="w-full p-3 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                    
+                    <div class="flex justify-end">
+                        <button onclick="postToForum()" class="bg-gradient-to-r from-blue-700 to-red-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow hover:opacity-90 transition">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> ส่งโพสต์ลงกระดาน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- List of posts (Dynamic feed) -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 text-sm border-b pb-2">💬 บทสนทนาล่าสุดของสายลับร่วมรุ่น:</h3>
+                    <div class="space-y-4" id="forum-posts-container">
+                        <!-- Dynamically generated posts -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center mt-12">
+        <div class="max-w-7xl mx-auto px-4 space-y-4 text-xs">
+            <div class="flex justify-center space-x-3 text-lg text-slate-300">
+                <i class="fa-brands fa-html5"></i>
+                <i class="fa-brands fa-css3-alt"></i>
+                <i class="fa-brands fa-js"></i>
+            </div>
+            <p>© 2026 สื่อการเรียนรู้เชิงสร้างสรรค์วิชาภาษาฝรั่งเศส (DELF A1) สำหรับชั้น ม.4 - พัฒนาขึ้นเพื่อวัตถุประสงค์เพื่อการศึกษา</p>
+            <p class="text-slate-500">ออกแบบและเรียบเรียงกระบวนการสอน (Instructional Design) ตามโครงสร้าง Game-Based Learning</p>
+        </div>
+    </footer>
+
+    <script>
+        // Core application state
+        const appState = {
+            currentTab: 'home',
+            globalScore: 0,
+            soundEnabled: true,
+            quizIndex: 0,
+            quizScore: 0,
+            gameTimer: null,
+            gameDuration: 0,
+            gameFlips: 0,
+            gameActive: false,
+            badgeCreated: false,
+            posts: [
+                { id: 1, author: "Inspector Pierre", avatar: "🕵️", text: "ยินดีด้วยกับสายลับทุกคนที่พาสุนัขของสถานทูตกลับมาได้นะ! ทริคจำ Verbe Être คือใส่เพลงประกอบจังหวะเบาๆ จะทำให้จำรูป Je suis ได้ขึ้นใจเลยครับ", date: "2 ชั่วโมงที่แล้ว" },
+                { id: 2, author: "คุณครูสายฝน", avatar: "🎓", text: "เว็บไซต์ออกแบบได้ดีมากค่ะ นักเรียนห้อง ม.4/1 เล่นเกือบทุกคน สนุกกับกิจกรรมการจับคู่และได้วิเคราะห์รูบริกประเมินตนเองด้วยค่ะ", date: "5 ชั่วโมงที่แล้ว" }
+            ],
+            // DELF A1 French Grammar Quiz Database
+            quizDatabase: [
+                {
+                    question: "ควรเติมคำทักทายใดในช่องว่างในที่ประชุมทางการ: '___________, Monsieur le Directeur.' ?",
+                    options: [
+                        { text: "Salut", isCorrect: false },
+                        { text: "Bonjour", isCorrect: true },
+                        { text: "Tchao", isCorrect: false },
+                        { text: "Comment ça va", isCorrect: false }
+                    ]
+                },
+                {
+                    question: "จงเลือกสรรพนามประธาน (Pronom Sujet) ที่เหมาะสม: '___________ êtes étudiants.' (พวกท่านคือกลุ่มนักเรียน)",
+                    options: [
+                        { text: "Je", isCorrect: false },
+                        { text: "Nous", isCorrect: false },
+                        { text: "Vous", isCorrect: true },
+                        { text: "Ils", isCorrect: false }
+                    ]
+                },
+                {
+                    question: "การผัน Verbe 'Être' ข้อใดถูกต้องสมบูรณ์?",
+                    options: [
+                        { text: "Je es", isCorrect: false },
+                        { text: "Nous sommes", isCorrect: true },
+                        { text: "Tu suis", isCorrect: false },
+                        { text: "Vous sont", isCorrect: false }
+                    ]
+                },
+                {
+                    question: "ประธานข้อใดใช้คู่กับกริยา 'Avoir' พหูพจน์นี้ได้อย่างถูกต้อง: '___________ ont un chat.' ?",
+                    options: [
+                        { text: "Ils", isCorrect: true },
+                        { text: "Tu", isCorrect: false },
+                        { text: "Elle", isCorrect: false },
+                        { text: "Nous", isCorrect: false }
+                    ]
+                },
+                {
+                    question: "คำพูดใดใช้เมื่อคุณต้องการบอกว่า 'ยินดีที่ได้รู้จัก' หลังจากทักทายครั้งแรก?",
+                    options: [
+                        { text: "Ça va", isCorrect: false },
+                        { text: "Merci beaucoup", isCorrect: false },
+                        { text: "Enchanté", isCorrect: true },
+                        { text: "Au revoir", isCorrect: false }
+                    ]
+                }
+            ],
+            // Words database for the Match Game
+            wordsDatabase: [
+                { fr: "Je suis", th: "ฉันเป็น/อยู่/คือ" },
+                { fr: "J'ai", th: "ฉันมี" },
+                { fr: "Tu as", th: "เธอมี" },
+                { fr: "Bonjour", th: "สวัสดีตอนเช้า-บ่าย" },
+                { fr: "Salut", th: "สวัสดี/บอกลา (กันเอง)" },
+                { fr: "Vous", th: "พวกคุณ / ท่าน" }
+            ]
+        };
+
+        // Web Audio API Retro-game Sound Generator
+        let audioCtx = null;
+        function playTone(freq, type, duration) {
+            if (!appState.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio not allowed or supported by browser policy");
+            }
+        }
+
+        // Standard positive and negative sound FX
+        function playSuccessSound() {
+            playTone(523.25, 'triangle', 0.15); // C5
+            setTimeout(() => playTone(659.25, 'triangle', 0.2), 100); // E5
+        }
+        function playFailSound() {
+            playTone(220, 'sawtooth', 0.25); // A3
+        }
+        function playCardFlipSound() {
+            playTone(440, 'sine', 0.05); // A4
+        }
+        function playMatchSuccessSound() {
+            playTone(587.33, 'sine', 0.1); // D5
+            setTimeout(() => playTone(880, 'sine', 0.15), 80); // A5
+        }
+
+        // Toggle sound preference
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (appState.soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSuccessSound();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+
+        // Navigation controller
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = ['home', 'media', 'quiz', 'game', 'assessment', 'forum'];
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).classList.add('hidden');
+                document.getElementById(`nav-${p}`)?.classList.remove('bg-gradient-to-r', 'from-blue-700', 'to-red-600', 'text-white');
+                document.getElementById(`nav-${p}`)?.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            // Show active page
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            
+            // Set nav active style
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-blue-700', 'to-red-600', 'text-white');
+            }
+
+            appState.currentTab = pageId;
+            playTone(330, 'sine', 0.05); // feedback click
+
+            // Initialize specific page contents on navigation
+            if (pageId === 'quiz') {
+                resetQuiz();
+            } else if (pageId === 'forum') {
+                renderForumPosts();
+            }
+        }
+
+        // Mobile responsive sidebar toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-lg';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-lg';
+            }
+        }
+
+        // Media content tab switcher
+        function switchMediaTab(tabId) {
+            const tabs = ['greet', 'pronoun', 'verbs'];
+            tabs.forEach(t => {
+                document.getElementById(`media-tab-${t}-content`).classList.add('hidden');
+                document.getElementById(`btn-tab-${t}`).classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                document.getElementById(`btn-tab-${t}`).classList.add('text-slate-600', 'hover:text-slate-800');
+            });
+
+            document.getElementById(`media-tab-${tabId}-content`).classList.remove('hidden');
+            document.getElementById(`btn-tab-${tabId}`).classList.remove('text-slate-600', 'hover:text-slate-800');
+            document.getElementById(`btn-tab-${tabId}`).classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+            playTone(392, 'sine', 0.08); // high pitch feedback
+        }
+
+        // Speak Text using SpeechSynthesis (French voice focus)
+        function speakText(text) {
+            playTone(400, 'sine', 0.03);
+            if ('speechSynthesis' in window) {
+                // Cancel active speeches
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.85; // slightly slower for language learners
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // QUIZ LOGIC
+        function resetQuiz() {
+            appState.quizIndex = 0;
+            appState.quizScore = 0;
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-game-panel').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qData = appState.quizDatabase[appState.quizIndex];
+            const currentNo = appState.quizIndex + 1;
+            
+            document.getElementById('quiz-question-index').textContent = currentNo;
+            document.getElementById('quiz-question-text').textContent = qData.question;
+            
+            // Progress Bar Update
+            const progPercent = (currentNo / appState.quizDatabase.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progPercent}%`;
+
+            // Clear feedback
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = "hidden p-4 rounded-xl font-bold text-center transition-all duration-200";
+
+            // Render options
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-500 hover:bg-blue-50/20 text-left text-sm font-medium transition duration-150 shadow-sm flex items-center justify-between";
+                btn.innerHTML = `
+                    <span>${idx + 1}. ${opt.text}</span>
+                    <i class="fa-regular fa-circle text-slate-300"></i>
+                `;
+                btn.onclick = () => checkQuizAnswer(opt, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedOption, clickedButton) {
+            const optionsContainer = document.getElementById('quiz-options-container');
+            // Disable all buttons in container to prevent double click
+            const buttons = optionsContainer.getElementsByTagName('button');
+            for(let btn of buttons) {
+                btn.disabled = true;
+            }
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.remove('hidden');
+
+            if (selectedOption.isCorrect) {
+                appState.quizScore++;
+                appState.globalScore += 10; // add points
+                updateGlobalScoreText();
+                playSuccessSound();
+
+                clickedButton.className = "w-full p-4 bg-green-50 border border-green-500 text-green-800 rounded-xl text-left text-sm font-medium shadow-sm flex items-center justify-between";
+                clickedButton.querySelector('i').className = "fa-solid fa-circle-check text-green-600";
+
+                feedbackBox.textContent = "ถูกต้องยอดเยี่ยม! +10 แต้มสายลับ 🕵️‍♂️";
+                feedbackBox.classList.add('bg-green-100', 'text-green-700');
+            } else {
+                playFailSound();
+                clickedButton.className = "w-full p-4 bg-red-50 border border-red-500 text-red-800 rounded-xl text-left text-sm font-medium shadow-sm flex items-center justify-between";
+                clickedButton.querySelector('i').className = "fa-solid fa-circle-xmark text-red-600";
+
+                // Highlight correct option
+                const qData = appState.quizDatabase[appState.quizIndex];
+                const correctIndex = qData.options.findIndex(o => o.isCorrect);
+                if (correctIndex !== -1) {
+                    buttons[correctIndex].className = "w-full p-4 bg-green-50 border border-green-400 text-green-800 rounded-xl text-left text-sm font-medium shadow-sm flex items-center justify-between";
+                }
+
+                feedbackBox.textContent = "ยังไม่ถูกต้อง! แต่ไม่เป็นไร พยายามศึกษาเพิ่มเติมนะ";
+                feedbackBox.classList.add('bg-red-100', 'text-red-700');
+            }
+
+            // Move to next question afterdelay
+            setTimeout(() => {
+                appState.quizIndex++;
+                if (appState.quizIndex < appState.quizDatabase.length) {
+                    renderQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 1800);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-game-panel').classList.add('hidden');
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+            
+            const scoreElement = document.getElementById('quiz-final-score');
+            scoreElement.textContent = `${appState.quizScore} / ${appState.quizDatabase.length}`;
+
+            const desc = document.getElementById('quiz-evaluation-desc');
+            if (appState.quizScore === appState.quizDatabase.length) {
+                desc.textContent = "สุดยอดไปเลยสายลับระดับตำนาน! คุณตอบถูกหมดถ้วน บรรลุหลักสูตร DELF A1 บทเรียนนี้แล้ว!";
+            } else if (appState.quizScore >= 3) {
+                desc.textContent = "ทำได้ดีมากครับ! คุณมีความรู้พื้นฐานเพียงพอในการไปถอดรหัสลับพิกัดต่อไปแล้ว";
+            } else {
+                desc.textContent = "เกือบผ่านแล้วนะ! ลองกลับไปทบทวนในหน้ารายวิชาแล้วกลับมาแก้มือใหม่อีกครั้ง";
+            }
+        }
+
+        function updateGlobalScoreText() {
+            document.getElementById('global-score').textContent = appState.globalScore;
+        }
+
+        // GAME LOGIC (Match Vocabulary Pairs)
+        let firstCard = null;
+        let secondCard = null;
+        let cardPairsFound = 0;
+
+        function startGame() {
+            playTone(493.88, 'sine', 0.1); // B4 Start note
+            appState.gameFlips = 0;
+            appState.gameDuration = 0;
+            cardPairsFound = 0;
+            firstCard = null;
+            secondCard = null;
+            document.getElementById('game-flips').textContent = appState.gameFlips;
+            document.getElementById('game-timer').textContent = "0.00";
+
+            document.getElementById('game-start-screen').classList.add('hidden');
+            document.getElementById('game-finish-screen').classList.add('hidden');
+            document.getElementById('game-play-board').classList.remove('hidden');
+
+            // Generate deck of matching cards
+            // Word list: 6 Pairs -> 12 cards (Each pair is a French card and a Thai card)
+            const deck = [];
+            appState.wordsDatabase.forEach((pair, index) => {
+                deck.push({ id: index, type: 'fr', text: pair.fr, matchId: index, matched: false });
+                deck.push({ id: index, type: 'th', text: pair.th, matchId: index, matched: false });
+            });
+
+            // Shuffle deck using Fisher-Yates
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            // Render cards to UI
+            const container = document.getElementById('game-cards-container');
+            container.innerHTML = '';
+
+            deck.forEach((card, idx) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = "relative h-28 cursor-pointer rounded-2xl select-none transition-all duration-300 transform preserve-3d shadow-sm";
+                cardDiv.setAttribute('data-index', idx);
+                
+                cardDiv.innerHTML = `
+                    <div class="card-inner w-full h-full relative transition-transform duration-300 transform-style">
+                        <!-- Card Face Front (Hidden/Standard Pattern) -->
+                        <div class="card-front absolute inset-0 bg-gradient-to-br from-blue-700 to-red-600 rounded-2xl flex flex-col items-center justify-center text-white p-3 border-2 border-white/50">
+                            <i class="fa-solid fa-mask-face text-3xl opacity-80 mb-1"></i>
+                            <span class="text-[10px] font-bold tracking-widest">CODE CODE</span>
+                        </div>
+                        <!-- Card Face Back (Revealed Text) -->
+                        <div class="card-back absolute inset-0 bg-white border-2 border-slate-200 rounded-2xl flex items-center justify-center text-center p-3 font-bold text-slate-800 text-xs shadow-inner hidden">
+                            <span>${card.text}</span>
+                        </div>
+                    </div>
+                `;
+
+                cardDiv.onclick = () => handleCardClick(card, cardDiv);
+                container.appendChild(cardDiv);
+            });
+
+            // Start Timer
+            appState.gameActive = true;
+            clearInterval(appState.gameTimer);
+            appState.gameTimer = setInterval(() => {
+                appState.gameDuration += 0.1;
+                document.getElementById('game-timer').textContent = appState.gameDuration.toFixed(1);
+            }, 100);
+        }
+
+        function handleCardClick(card, cardElement) {
+            if (!appState.gameActive) return;
+            const backFace = cardElement.querySelector('.card-back');
+            const frontFace = cardElement.querySelector('.card-front');
+            
+            // Check if card already matched or same clicked
+            if (card.matched || cardElement === firstCard) return;
+
+            playCardFlipSound();
+            appState.gameFlips++;
+            document.getElementById('game-flips').textContent = appState.gameFlips;
+
+            // Reveal card
+            backFace.classList.remove('hidden');
+            frontFace.classList.add('hidden');
+            cardElement.classList.add('scale-105', 'shadow-md');
+
+            // Speak word if it is French to help learning audio!
+            if (card.type === 'fr') {
+                speakText(card.text);
+            }
+
+            if (!firstCard) {
+                // First card selected
+                firstCard = cardElement;
+                firstCard.cardData = card;
+            } else {
+                // Second card selected
+                secondCard = cardElement;
+                secondCard.cardData = card;
+                
+                appState.gameActive = false; // pause game input to check result
+
+                if (firstCard.cardData.matchId === secondCard.cardData.matchId) {
+                    // Match found!
+                    setTimeout(() => {
+                        playMatchSuccessSound();
+                        
+                        firstCard.cardData.matched = true;
+                        secondCard.cardData.matched = true;
+
+                        firstCard.classList.remove('scale-105');
+                        secondCard.classList.remove('scale-105');
+                        
+                        firstCard.querySelector('.card-back').className = "card-back absolute inset-0 bg-green-50 border-2 border-green-500 rounded-2xl flex items-center justify-center text-center p-3 font-bold text-green-700 text-xs shadow-inner";
+                        secondCard.querySelector('.card-back').className = "card-back absolute inset-0 bg-green-50 border-2 border-green-500 rounded-2xl flex items-center justify-center text-center p-3 font-bold text-green-700 text-xs shadow-inner";
+
+                        cardPairsFound++;
+                        firstCard = null;
+                        secondCard = null;
+                        appState.gameActive = true;
+
+                        if (cardPairsFound === appState.wordsDatabase.length) {
+                            finishGame();
+                        }
+                    }, 500);
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        playFailSound();
+                        
+                        // Hide faces again
+                        firstCard.querySelector('.card-back').classList.add('hidden');
+                        firstCard.querySelector('.card-front').classList.remove('hidden');
+                        firstCard.classList.remove('scale-105', 'shadow-md');
+
+                        secondCard.querySelector('.card-back').classList.add('hidden');
+                        secondCard.querySelector('.card-front').classList.remove('hidden');
+                        secondCard.classList.remove('scale-105', 'shadow-md');
+
+                        firstCard = null;
+                        secondCard = null;
+                        appState.gameActive = true;
+                    }, 1200);
+                }
+            }
+        }
+
+        function finishGame() {
+            appState.gameActive = false;
+            clearInterval(appState.gameTimer);
+            playSuccessSound();
+
+            appState.globalScore += 100; // reward point
+            updateGlobalScoreText();
+
+            document.getElementById('game-play-board').classList.add('hidden');
+            document.getElementById('game-finish-screen').classList.remove('hidden');
+
+            document.getElementById('game-final-time').textContent = appState.gameDuration.toFixed(2);
+        }
+
+        // BADGE GENERATION SYSTEM
+        function generateBadge() {
+            const inputVal = document.getElementById('input-badge-name').value.trim();
+            if (!inputVal) {
+                playFailSound();
+                return; // require name input
+            }
+
+            playTone(880, 'sine', 0.25);
+            document.getElementById('badge-user-name').textContent = inputVal.toUpperCase().substring(0, 10);
+            
+            const modal = document.getElementById('badge-success-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 3000);
+        }
+
+        // FORUM LOGIC (Local Storage Persistence)
+        function renderForumPosts() {
+            const container = document.getElementById('forum-posts-container');
+            container.innerHTML = '';
+
+            appState.posts.forEach(post => {
+                const div = document.createElement('div');
+                div.className = "p-4 bg-slate-50 rounded-2xl border border-slate-150 shadow-sm space-y-2";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">${post.avatar}</span>
+                            <span class="font-bold text-slate-800 text-sm">${post.author}</span>
+                            <span class="text-[10px] bg-blue-50 text-blue-800 font-medium px-2 py-0.5 rounded-full">สายลับพันธมิตร</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-light">${post.date}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${post.text}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function postToForum() {
+            const author = document.getElementById('forum-author').value.trim();
+            const content = document.getElementById('forum-content').value.trim();
+            const avatar = document.getElementById('forum-avatar').value;
+
+            if (!author || !content) {
+                playFailSound();
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                author: author,
+                avatar: avatar,
+                text: content,
+                date: "เมื่อสักครู่"
+            };
+
+            appState.posts.unshift(newPost); // push to top
+            appState.globalScore += 15; // post reward
+            updateGlobalScoreText();
+            playSuccessSound();
+
+            // Clear input
+            document.getElementById('forum-content').value = '';
+            
+            renderForumPosts();
+        }
+
+        // Run application setup on load
+        window.onload = function() {
+            navigateTo('home');
+        }
+    </script>
+</body>
+</html>
